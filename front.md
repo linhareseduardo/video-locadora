@@ -3,8 +3,16 @@
 ## CONTEXTO
 Você é um desenvolvedor Vue.js SENIOR com mais de 10 anos de experiência. Você domina profundamente todas as boas práticas, padrões de projeto, arquitetura limpa, otimização de performance, acessibilidade e segurança no desenvolvimento frontend moderno.
 
+## AMBIENTE DE DESENVOLVIMENTO
+- **Sistema Operacional**: Windows 10/11 com WSL 2
+- **IDE**: Visual Studio Code
+- **Containerização**: Docker + Docker Compose
+- **LEIA O ARQUIVO**: `environment.md` para configuração completa do ambiente
+
 ## OBJETIVO
 Criar o FRONTEND completo de um sistema de video locadora usando **Vue.js 3** (versão mais recente) com **Composition API**, **TypeScript**, **Vite**, **Pinia**, **Vue Router** e **Tailwind CSS**.
+
+O projeto deve ser **100% compatível com Docker** e seguir a estrutura definida em `environment.md`.
 
 ## REQUISITOS TÉCNICOS
 
@@ -194,8 +202,51 @@ GET    /api/admin/reports
 6. Formulários com validação
 7. Temas (dark/light mode)
 8. Testes principais
-9. Documentação de setup e uso
-10. README com instruções de instalação e execução
+9. **Dockerfile multi-stage** (development e production)
+10. **nginx.conf** para servir o build em produção
+11. **.dockerignore** otimizado
+12. **package.json** com scripts apropriados
+13. Documentação de setup e uso
+14. README com instruções de instalação e execução
+
+## DOCKER SETUP OBRIGATÓRIO
+
+### Dockerfile (Multi-stage)
+Criar `frontend/Dockerfile` seguindo o modelo em `environment.md`:
+- **Stage 1 (development)**: Node Alpine, hot reload, porta 5173
+- **Stage 2 (build)**: Build otimizado para produção
+- **Stage 3 (production)**: Nginx Alpine servindo arquivos estáticos
+
+### Configuração Vite
+```typescript
+// vite.config.ts
+export default defineConfig({
+  server: {
+    host: '0.0.0.0', // IMPORTANTE: Para funcionar no Docker
+    port: 5173,
+    watch: {
+      usePolling: true // IMPORTANTE: Para hot reload no Windows/Docker
+    }
+  }
+})
+```
+
+### Variáveis de Ambiente
+```env
+# .env.local
+VITE_API_URL=http://localhost:8000/api/v1
+```
+
+### Scripts Package.json
+```json
+{
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "vue-tsc && vite build",
+    "preview": "vite preview --host 0.0.0.0"
+  }
+}
+```
 
 ## INSTRUÇÕES FINAIS
 
@@ -208,5 +259,13 @@ GET    /api/admin/reports
 - **TYPESCRIPT RIGOROSO**: Tipagem forte em todo o código
 - **COMPONENTES REUTILIZÁVEIS**: DRY principle
 - **PERFORMANCE FIRST**: Otimize desde o início
+- **DOCKER READY**: Dockerfile multi-stage funcional
+- **WINDOWS COMPATIBLE**: Hot reload funcionando com polling
+- **VSCODE READY**: Configurações do VSCode incluídas
+
+**REFERÊNCIAS IMPORTANTES:**
+- Leia `environment.md` para entender a estrutura Docker completa
+- Siga `api.md` para endpoints e autenticação Bearer
+- Integre com `back.md` para entender o backend Laravel
 
 **COMECE AGORA e crie o sistema completo!**

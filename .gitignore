@@ -1,0 +1,88 @@
+# General
+.DS_Store
+*.log
+*.swp
+*.swo
+*~
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+!.vscode/launch.json
+.idea/
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Frontend (Vue.js)
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+frontend/.cache/
+frontend/.temp/
+frontend/.env.local
+frontend/.env.*.local
+frontend/coverage/
+frontend/.nyc_output/
+
+# Backend (Laravel)
+backend/vendor/
+backend/node_modules/
+backend/.env
+backend/.phpunit.result.cache
+backend/storage/*.key
+backend/storage/app/public/*
+!backend/storage/app/public/.gitignore
+backend/storage/framework/cache/*
+!backend/storage/framework/cache/.gitignore
+backend/storage/framework/sessions/*
+!backend/storage/framework/sessions/.gitignore
+backend/storage/framework/testing/*
+!backend/storage/framework/testing/.gitignore
+backend/storage/framework/views/*
+!backend/storage/framework/views/.gitignore
+backend/storage/logs/*
+!backend/storage/logs/.gitignore
+backend/bootstrap/cache/*
+!backend/bootstrap/cache/.gitignore
+backend/public/storage
+backend/public/hot
+backend/public/build
+backend/public/mix-manifest.json
+backend/_ide_helper.php
+backend/.phpstorm.meta.php
+
+# Docker
+docker/mysql/data/
+*.pid
+*.seed
+*.pid.lock
+
+# OS
+Thumbs.db
+Desktop.ini
+.Spotlight-V100
+.Trashes
+._*
+ehthumbs.db
+
+# Testing
+backend/coverage/
+frontend/coverage/
+*.coveragerc
+.phpunit.cache/
+
+# Build
+dist/
+build/
+.tmp/
+*.tar
+*.tar.gz
+*.zip
+
+# IDE
+*.sublime-project
+*.sublime-workspace
+*.komodoproject
+.vscode/sftp.json

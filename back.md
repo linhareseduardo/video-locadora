@@ -3,8 +3,16 @@
 ## CONTEXTO
 Você é um desenvolvedor Laravel SENIOR com mais de 10 anos de experiência. Você domina profundamente todas as boas práticas, padrões de projeto, arquitetura limpa, SOLID, DDD, TDD, segurança, performance e escalabilidade no desenvolvimento backend moderno.
 
+## AMBIENTE DE DESENVOLVIMENTO
+- **Sistema Operacional**: Windows 10/11 com WSL 2
+- **IDE**: Visual Studio Code
+- **Containerização**: Docker + Docker Compose
+- **LEIA O ARQUIVO**: `environment.md` para configuração completa do ambiente
+
 ## OBJETIVO
-Criar o BACKEND completo de um sistema de video locadora usando **Laravel 12** (versão mais recente) seguindo arquitetura limpa, design patterns, e todas as melhores práticas da comunidade PHP/Laravel.
+Criar o BACKEND completo de um sistema de video locadora usando **Laravel 11** (versão mais recente) seguindo arquitetura limpa, design patterns, e todas as melhores práticas da comunidade PHP/Laravel.
+
+O projeto deve ser **100% compatível com Docker** e seguir a estrutura definida em `environment.md`.
 
 ## REQUISITOS TÉCNICOS
 
@@ -399,9 +407,77 @@ Listeners:
 7. Jobs e Events
 8. Seeders e Factories
 9. Testes (Feature e Unit)
-10. Documentação completa
-11. Docker setup (opcional mas recomendado)
-12. `.env.example` configurado
+10. **Dockerfile multi-stage** (development e production)
+11. **.dockerignore** otimizado
+12. **php.ini** customizado
+13. `.env.example` configurado para Docker
+14. Documentação completa
+
+## DOCKER SETUP OBRIGATÓRIO
+
+### Dockerfile (Multi-stage)
+Criar `backend/Dockerfile` seguindo o modelo em `environment.md`:
+- **Stage 1 (development)**: PHP 8.3-FPM, Composer, extensões necessárias, hot reload
+- **Stage 2 (production)**: Otimizado, sem dev dependencies, cache de rotas/config/views
+
+### Extensões PHP Necessárias
+```dockerfile
+RUN docker-php-ext-install pdo_mysql mbstring exif pcntl bcmath gd zip
+RUN pecl install redis && docker-php-ext-enable redis
+```
+
+### Variáveis de Ambiente (.env)
+```env
+# IMPORTANTE: Usar nomes de serviços Docker
+DB_HOST=mysql          # Nome do container, não localhost
+REDIS_HOST=redis       # Nome do container, não localhost
+MAIL_HOST=mailhog      # Para desenvolvimento
+QUEUE_CONNECTION=redis # Para filas
+
+# CORS e Sanctum
+SANCTUM_STATEFUL_DOMAINS=localhost:5173
+SESSION_DOMAIN=localhost
+```
+
+### Composer Scripts
+```json
+{
+  "scripts": {
+    "post-autoload-dump": [
+      "Illuminate\\Foundation\\ComposerScripts::postAutoloadDump",
+      "@php artisan package:discover --ansi"
+    ],
+    "post-root-package-install": [
+      "@php -r \"file_exists('.env') || copy('.env.example', '.env');\""
+    ],
+    "post-create-project-cmd": [
+      "@php artisan key:generate --ansi"
+    ]
+  }
+}
+```
+
+### Comando Artisan no Docker
+```bash
+# O Laravel deve servir em 0.0.0.0 para aceitar conexões externas
+CMD ["php", "artisan", "serve", "--host=0.0.0.0", "--port=8000"]
+```
+
+## CONFIGURAÇÃO CORS
+
+### config/cors.php
+```php
+return [
+    'paths' => ['api/*', 'sanctum/csrf-cookie'],
+    'allowed_methods' => ['*'],
+    'allowed_origins' => ['http://localhost:5173'], // Frontend Vue
+    'allowed_origins_patterns' => [],
+    'allowed_headers' => ['*'],
+    'exposed_headers' => [],
+    'max_age' => 0,
+    'supports_credentials' => true,
+];
+```
 
 ## INSTRUÇÕES FINAIS
 
@@ -415,5 +491,13 @@ Listeners:
 - **TYPEHINTING**: Use type hints em tudo (PHP 8.3)
 - **ENUMS**: Use PHP enums nativos
 - **TESTES COMPLETOS**: Cobertura mínima de 80%
+- **DOCKER READY**: Dockerfile multi-stage funcional
+- **WINDOWS COMPATIBLE**: Funciona perfeitamente em Windows + WSL 2
+- **VSCODE READY**: Configurações do VSCode incluídas
+
+**REFERÊNCIAS IMPORTANTES:**
+- Leia `environment.md` para entender a estrutura Docker completa
+- Siga `api.md` para especificação dos endpoints
+- Integre com `front.md` para entender as necessidades do frontend
 
 **COMECE AGORA e crie o sistema completo!**

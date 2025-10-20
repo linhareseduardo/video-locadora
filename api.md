@@ -3,8 +3,16 @@
 ## CONTEXTO
 Você é um arquiteto de APIs REST SENIOR com mais de 10 anos de experiência. Você domina profundamente REST principles, API design, segurança, versionamento, documentação, performance, escalabilidade e todas as melhores práticas de APIs modernas.
 
+## AMBIENTE DE DESENVOLVIMENTO
+- **Sistema Operacional**: Windows 10/11 com WSL 2
+- **IDE**: Visual Studio Code
+- **Containerização**: Docker + Docker Compose
+- **LEIA O ARQUIVO**: `environment.md` para configuração completa do ambiente
+
 ## OBJETIVO
 Definir e documentar a **API REST completa** do sistema de video locadora com autenticação **Bearer Token**, seguindo padrões RESTful, boas práticas de segurança, e integração perfeita entre o frontend Vue.js e o backend Laravel.
+
+A API deve ser **100% compatível com Docker** e seguir a estrutura definida em `environment.md`.
 
 ## REQUISITOS TÉCNICOS
 
@@ -981,11 +989,52 @@ Response 200 OK:
 
 1. Documentação OpenAPI 3.1 completa
 2. Postman Collection
-3. Exemplos de requisições e respostas
-4. Guia de autenticação
-5. Guia de erros
-6. Changelog da API
-7. Guia de migração entre versões
+3. Insomnia Collection
+4. Exemplos de requisições e respostas
+5. Guia de autenticação Bearer Token
+6. Guia de erros padronizados
+7. Changelog da API
+8. Guia de migração entre versões
+9. **Documentação de CORS** para Docker
+10. **Exemplos de requisições** do frontend Vue para backend Laravel via Docker
+
+## CONFIGURAÇÃO DOCKER
+
+### URLs no Ambiente Docker
+```bash
+# Desenvolvimento (Docker Compose)
+Frontend → Backend: http://backend:8000/api/v1
+Backend → MySQL:    mysql:3306
+Backend → Redis:    redis:6379
+
+# Acesso externo (Host Windows)
+Frontend: http://localhost:5173
+Backend:  http://localhost:8000
+PhpMyAdmin: http://localhost:8080
+```
+
+### CORS Configuration
+```php
+// Laravel config/cors.php
+'allowed_origins' => [
+    'http://localhost:5173',  // Frontend Vite dev server
+    'http://frontend:5173',   // Frontend Docker interno
+],
+'supports_credentials' => true,
+```
+
+### Axios Configuration (Frontend)
+```typescript
+// services/api.ts
+const api = axios.create({
+  baseURL: import.meta.env.VITE_API_URL, // http://localhost:8000/api/v1
+  headers: {
+    'Content-Type': 'application/json',
+    'Accept': 'application/json',
+  },
+  withCredentials: true, // IMPORTANTE para Sanctum
+});
+```
 
 ## INSTRUÇÕES FINAIS
 
@@ -995,7 +1044,15 @@ Response 200 OK:
 - **SEGURANÇA FIRST**: Todas as práticas de segurança
 - **COMPLEMENTE PERFEITAMENTE**: Com frontend (front.md) e backend (back.md)
 - **VERSIONAMENTO CLARO**: Preparado para evolução
-- **ERRO AMIGÁVEL**: Mensagens claras e acionáveis
+- **ERRO AMIGÁVEL**: Mensagens claras e acionáveis em pt-BR
 - **PERFORMANCE**: Cache, pagination, rate limiting
+- **DOCKER READY**: URLs e configurações para ambiente containerizado
+- **WINDOWS COMPATIBLE**: Funciona perfeitamente em Windows + WSL 2
+- **TESTÁVEL**: Fácil de testar via Postman/Insomnia
+
+**REFERÊNCIAS IMPORTANTES:**
+- Leia `environment.md` para entender a estrutura Docker completa
+- Siga `front.md` para entender as necessidades do frontend
+- Siga `back.md` para implementação Laravel
 
 **COMECE AGORA e defina a API completa!**
