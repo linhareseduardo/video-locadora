@@ -1,14 +1,13 @@
 {
+  // Editor
   "editor.formatOnSave": true,
   "editor.codeActionsOnSave": {
-    "source.fixAll.eslint": "explicit",
-    "source.organizeImports": "explicit"
+    "source.fixAll.eslint": true,
+    "source.organizeImports": true
   },
   "editor.defaultFormatter": "esbenp.prettier-vscode",
   "editor.tabSize": 2,
   "editor.linkedEditing": true,
-  "editor.bracketPairColorization.enabled": true,
-  "editor.guides.bracketPairs": true,
 
   // Frontend (Vue/TypeScript)
   "[vue]": {
@@ -20,65 +19,31 @@
   "[javascript]": {
     "editor.defaultFormatter": "esbenp.prettier-vscode"
   },
-  "[json]": {
-    "editor.defaultFormatter": "esbenp.prettier-vscode"
-  },
 
   // Backend (PHP/Laravel)
   "[php]": {
     "editor.defaultFormatter": "bmewburn.vscode-intelephense-client",
     "editor.tabSize": 4
   },
-  "[blade]": {
-    "editor.defaultFormatter": "shufo.vscode-blade-formatter",
-    "editor.tabSize": 4
-  },
-
-  // Intelephense
   "intelephense.files.exclude": [
     "**/vendor/**",
-    "**/node_modules/**",
-    "**/.git/**",
-    "**/.vscode/**"
+    "**/node_modules/**"
   ],
-  "intelephense.environment.phpVersion": "8.3.0",
 
-  // Tailwind CSS
+  // Tailwind
   "tailwindCSS.experimental.classRegex": [
-    ["class:\\s*?[\"'`]([^\"'`]*).*?[\"'`]", "[\"'`]([^\"'`]*).*?[\"'`]"],
-    ["className:\\s*?[\"'`]([^\"'`]*).*?[\"'`]", "[\"'`]([^\"'`]*).*?[\"'`]"]
+    ["class:\\s*?[\"'`]([^\"'`]*).*?[\"'`]", "[\"'`]([^\"'`]*).*?[\"'`]"]
   ],
-  "tailwindCSS.includeLanguages": {
-    "vue": "html",
-    "javascript": "javascript",
-    "typescript": "javascript"
-  },
 
   // Files
   "files.associations": {
     "*.blade.php": "blade",
-    "*.env*": "properties",
-    ".env*": "properties"
+    "*.env*": "properties"
   },
   "files.exclude": {
     "**/node_modules": true,
     "**/vendor": true,
-    "**/.git": true,
-    "**/.DS_Store": true
-  },
-  "files.eol": "\n",
-  "files.insertFinalNewline": true,
-  "files.trimTrailingWhitespace": true,
-
-  // Search
-  "search.exclude": {
-    "**/node_modules": true,
-    "**/vendor": true,
-    "**/dist": true,
-    "**/build": true,
-    "**/.git": true,
-    "**/storage": true,
-    "**/bootstrap/cache": true
+    "**/.git": true
   },
 
   // Docker
@@ -97,57 +62,6 @@
     "Git Bash": {
       "path": "C:\\Program Files\\Git\\bin\\bash.exe",
       "icon": "terminal-bash"
-    },
-    "Command Prompt": {
-      "path": "C:\\Windows\\System32\\cmd.exe",
-      "icon": "terminal-cmd"
     }
-  },
-
-  // Git
-  "git.autofetch": true,
-  "git.confirmSync": false,
-  "git.enableSmartCommit": true,
-
-  // ESLint
-  "eslint.validate": [
-    "javascript",
-    "javascriptreact",
-    "typescript",
-    "typescriptreact",
-    "vue"
-  ],
-  "eslint.workingDirectories": [
-    {
-      "directory": "./frontend",
-      "changeProcessCWD": true
-    }
-  ],
-
-  // Prettier
-  "prettier.requireConfig": true,
-  "prettier.configPath": "./frontend/.prettierrc",
-
-  // Error Lens
-  "errorLens.enabledDiagnosticLevels": [
-    "error",
-    "warning"
-  ],
-
-  // Code Spell Checker
-  "cSpell.language": "en,pt,pt_BR",
-  "cSpell.words": [
-    "videolocadora",
-    "laravel",
-    "sanctum",
-    "vite",
-    "pinia",
-    "tailwindcss",
-    "headlessui",
-    "veevalidate",
-    "composables",
-    "intelephense",
-    "phpmyadmin",
-    "mailhog"
-  ]
+  }
 }
