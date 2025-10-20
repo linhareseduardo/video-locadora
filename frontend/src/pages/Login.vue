@@ -18,7 +18,7 @@
 import { useForm, Field, ErrorMessage } from 'vee-validate'
 import { toTypedSchema } from '@vee-validate/zod'
 import * as z from 'zod'
-import { useAuthStore } from '@/stores/auth.store'
+import { useAuthStore } from '@/stores/auth'
 import api from '@/services/api'
 import { useRouter } from 'vue-router'
 import Button from '@/components/common/Button.vue'

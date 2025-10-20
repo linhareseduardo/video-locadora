@@ -11,7 +11,7 @@
 
 <script setup lang="ts">
 import { onMounted } from 'vue'
-import { useMovieStore } from '@/stores/movie.store'
+import { useMovieStore } from '@/stores/movie'
 import { storeToRefs } from 'pinia'
 import MovieCard from '@/components/features/MovieCard.vue'
 

@@ -26,7 +26,7 @@
 <script setup lang="ts">
 import { onMounted } from 'vue'
 import { useRoute } from 'vue-router'
-import { useMovieStore } from '@/stores/movie.store'
+import { useMovieStore } from '@/stores/movie'
 import { storeToRefs } from 'pinia'
 import Button from '@/components/common/Button.vue'
 
