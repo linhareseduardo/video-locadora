@@ -10,7 +10,7 @@ Você é um desenvolvedor Laravel SENIOR com mais de 10 anos de experiência. Vo
 - **LEIA O ARQUIVO**: `environment.md` para configuração completa do ambiente
 
 ## OBJETIVO
-Criar o BACKEND completo de um sistema de video locadora usando **Laravel 11** (versão mais recente) seguindo arquitetura limpa, design patterns, e todas as melhores práticas da comunidade PHP/Laravel.
+Criar o BACKEND completo de um sistema de video locadora usando **Laravel 12** (versão mais recente) seguindo arquitetura limpa, design patterns, e todas as melhores práticas da comunidade PHP/Laravel.
 
 O projeto deve ser **100% compatível com Docker** e seguir a estrutura definida em `environment.md`.
 
@@ -74,7 +74,7 @@ tests/
 
 #### Roles e Permissões (Spatie)
 - **Roles**: Cliente, Funcionário, Administrador
-- **Permissões granulares**: 
+- **Permissões granulares**:
   - Clientes: visualizar filmes, criar locações, ver próprias locações
   - Funcionários: tudo de cliente + gerenciar locações + devoluções
   - Administradores: acesso total ao sistema
@@ -483,7 +483,7 @@ return [
 
 - **CRIE TODO O CÓDIGO**: Não sugira, IMPLEMENTE tudo do zero
 - **SEJA OPINATIVO**: Tome decisões técnicas baseadas em sua experiência
-- **USE LARAVEL 11**: Versão mais recente com todas as features novas
+- **USE LARAVEL 12**: Versão mais recente com todas as features novas
 - **SIGA TODAS AS BOAS PRÁTICAS**: PSR-12, SOLID, Clean Code
 - **CÓDIGO PRODUCTION-READY**: Pronto para deploy
 - **COMPLEMENTE COM API**: Trabalha perfeitamente com a API descrita em `api.md`

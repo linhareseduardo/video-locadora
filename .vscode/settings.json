@@ -33,7 +33,7 @@
     "editor.defaultFormatter": "shufo.vscode-blade-formatter",
     "editor.tabSize": 4
   },
-  
+
   // Intelephense
   "intelephense.files.exclude": [
     "**/vendor/**",

@@ -6,7 +6,7 @@
     "dbaeumer.vscode-eslint",
     "esbenp.prettier-vscode",
     "bradlc.vscode-tailwindcss",
-    
+
     // Backend (Laravel/PHP)
     "bmewburn.vscode-intelephense-client",
     "MehediDracula.php-namespace-resolver",
@@ -16,12 +16,12 @@
     "ryannaddy.laravel-artisan",
     "codingyu.laravel-goto-view",
     "shufo.vscode-blade-formatter",
-    
+
     // Docker
     "ms-azuretools.vscode-docker",
     "ms-vscode-remote.remote-containers",
     "ms-vscode-remote.remote-wsl",
-    
+
     // Geral
     "EditorConfig.EditorConfig",
     "GitHub.copilot",
